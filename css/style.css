@@ -835,6 +835,29 @@ body.menu-open .mm-links a { transform: none; opacity: 1; }
 }
 .t-step.current .t-tag { border-color: var(--accent); color: var(--accent); background: rgba(160, 140, 100, .08); }
 
+/* ---------- QR-код ---------- */
+.qr {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line-inv);
+}
+.qr-frame {
+  display: block;
+  padding: 12px;
+  background: #fff;
+  border: 1px solid var(--line-inv);
+  line-height: 0;
+  transition: transform var(--speed);
+}
+.qr-frame:hover { transform: translateY(-2px); }
+.qr-frame img { width: 150px; height: 150px; display: block; }
+.qr-title { font: 600 13px/1 var(--font-display); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-inv); }
+.qr-sub { margin-top: 10px; max-width: 42ch; font-size: 13.5px; line-height: 1.65; color: var(--ink-inv-soft); }
+
 /* ---------- Анимация появления ---------- */
 .reveal {
   opacity: 0;
