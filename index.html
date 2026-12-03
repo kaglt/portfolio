@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ескин Илья Дмитриевич — портфолио студента</title>
+<meta name="description" content="Учебное портфолио студента ЮУРГТК: резюме и автобиография.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EAE3D1'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23232327' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23232327'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+
+<!-- ================= ШАПКА ================= -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Ескин И. Д.<small>Портфолио студента</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html" data-nav="home">Главная</a>
+      <a href="biography.html" data-nav="biography">Автобиография</a>
+      <a class="btn btn--solid nav-cta" href="resume.html">Резюме</a>
+    </nav>
+
+    <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= МОБИЛЬНОЕ МЕНЮ ================= -->
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mm-head">
+    <span class="mm-label">Навигация</span>
+    <button class="mm-close" type="button" aria-label="Закрыть меню">&#10005;</button>
+  </div>
+  <nav class="mm-links" aria-label="Мобильная навигация">
+    <a href="index.html" data-nav="home">Главная</a>
+    <a href="resume.html" data-nav="resume">Резюме</a>
+    <a href="biography.html" data-nav="biography">Автобиография</a>
+  </nav>
+  <div class="mm-foot">ЮУРГТК &middot; Геодезия &middot; <span data-year>2026</span></div>
+</div>
+
+<main>
+
+  <!-- ================= ГЛАВНЫЙ ЭКРАН ================= -->
+  <section class="hero">
+    <div class="container hero-in">
+      <div>
+        <p class="hero-label">Портфолио &middot; ЮУРГТК</p>
+        <h1 class="hero-title">Ескин<br>Илья<br>Дмитриевич</h1>
+        <div class="hero-line" aria-hidden="true"></div>
+        <p class="hero-role">Студент &middot; специальность «Геодезист»</p>
+        <p class="hero-note">
+          Учебное портфолио: резюме и автобиография студента
+          ЮУРГТК, специальность «Геодезист».
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--solid" href="resume.html">Резюме</a>
+          <a class="btn btn--ghost" href="#sections">Разделы сайта</a>
+        </div>
+        <div class="hero-coords" aria-hidden="true">
+          <span>ЮУРГТК</span>
+          <span>Геодезия</span>
+          <span>ID / EST-2009</span>
+        </div>
+      </div>
+
+      <div class="portrait">
+        <div class="portrait-frame">
+          <img class="portrait-img" src="assets/images/portrait.jpg" alt="Ескин Илья Дмитриевич" onerror="this.remove()">
+          <div class="ph-inner">
+            <span class="ph-title">Фотография</span>
+            <span class="ph-sub">портрет студента<br>4 : 5</span>
+          </div>
+          <span class="scanline" aria-hidden="true"></span>
+          <span class="ph-tag">IMG_0001 &middot; 4:5</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПЛИТКИ РАЗДЕЛОВ ================= -->
+  <section class="section" id="sections">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-label">01 / Разделы</p>
+        <h2 class="sec-title">Структура портфолио</h2>
+      </div>
+
+      <div class="tiles" data-stagger>
+        <a class="tile reveal" href="resume.html">
+          <span class="tile-top"><span class="tile-num">01</span><span class="tile-arrow" aria-hidden="true">&#8594;</span></span>
+          <span class="tile-bottom">
+            <span class="tile-title">Резюме</span>
+            <span class="tile-desc">Личная информация, образование, навыки и качества.</span>
+          </span>
+        </a>
+
+        <a class="tile reveal" href="biography.html">
+          <span class="tile-top"><span class="tile-num">02</span><span class="tile-arrow" aria-hidden="true">&#8594;</span></span>
+          <span class="tile-bottom">
+            <span class="tile-title">Автобиография</span>
+            <span class="tile-desc">Сведения о студенте в свободной форме.</span>
+          </span>
+        </a>
+
+        <a class="tile reveal" href="#contacts">
+          <span class="tile-top"><span class="tile-num">03</span><span class="tile-arrow" aria-hidden="true">&#8594;</span></span>
+          <span class="tile-bottom">
+            <span class="tile-title">Контакты</span>
+            <span class="tile-desc">Способы связи и ссылки на профиль.</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= О СТУДЕНТЕ + КОНТАКТЫ ================= -->
+  <section class="section section--dark" id="contacts">
+    <div class="container">
+      <div class="sec-head reveal">
+        <p class="sec-label">02 / Сведения</p>
+        <h2 class="sec-title">О студенте</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>
+            Студент ЮУРГТК, специальность «Геодезист». Опыта работы и пройденных
+            курсов пока нет. Владею Python, изучаю английский язык.
+          </p>
+        </div>
+
+        <dl class="facts reveal">
+          <div class="fact"><dt>Учебное заведение</dt><dd>ЮУРГТК</dd></div>
+          <div class="fact"><dt>Специальность</dt><dd>Геодезист</dd></div>
+          <div class="fact"><dt>Статус</dt><dd>Студент</dd></div>
+          <div class="fact"><dt>Опыт работы</dt><dd>Нет</dd></div>
+          <div class="fact"><dt>Языки</dt><dd>Русский, английский</dd></div>
+          <div class="fact"><dt>Навыки</dt><dd>Python</dd></div>
+        </dl>
+      </div>
+
+      <div class="contacts reveal">
+        <p class="sec-label">03 / Контакты</p>
+        <div class="contact-row" style="margin-top:26px">
+          <span>GitHub</span>
+          <span class="c-val" data-site-url>Ссылка появится после публикации</span>
+        </div>
+        <div class="contact-row">
+          <span>Электронная почта</span>
+          <span class="c-val">Будет добавлена</span>
+        </div>
+        <div class="contact-row">
+          <span>Телефон</span>
+          <span class="c-val">Будет добавлен</span>
+        </div>
+
+        <p class="notice">
+          Контактные данные предоставляются заказчиком. Раздел заполняется по мере готовности.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-brand">Ескин Илья Дмитриевич<small>Портфолио студента ЮУРГТК, специальность «Геодезист».</small></p>
+      </div>
+      <div>
+        <p class="foot-title">Разделы</p>
+        <nav class="foot-nav" aria-label="Навигация в подвале">
+          <a href="index.html">Главная</a>
+          <a href="resume.html">Резюме</a>
+          <a href="biography.html">Автобиография</a>
+        </nav>
+      </div>
+      <div>
+        <p class="foot-title">Примечание</p>
+        <p class="foot-note">Учебный проект. Материалы разделов добавляются заказчиком.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>&copy; <span data-year>2026</span> Ескин И. Д.</span>
+      <span>Учебное портфолио &middot; ЮУРГТК</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
