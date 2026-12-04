@@ -4,24 +4,33 @@
 Визуальная концепция — минимализм в эстетике NieR:Automata: молочно-бежевая палитра,
 тонкие линии, технические подписи, контрастные светлые и тёмные секции.
 
+**Опубликованный сайт:** <https://kaglt.github.io/portfolio/>
+
 ## Структура
 
 ```
 portfolio/
-├── index.html          главная страница
+├── index.html          главная: экран входа, портрет, профиль, разделы, контакты, QR
 ├── resume.html         резюме (+ печать в PDF)
 ├── biography.html      автобиография
 ├── assets/
-│   └── images/         portrait.jpg — портрет для главной
+│   ├── images/         portrait.jpg, qr-portfolio.png
+│   ├── fonts/          локальные woff2 (Jura + Inter, латиница и кириллица)
+│   ├── gifs/           (резерв под GIF заказчика)
+│   └── videos/         (резерв под видеофайлы)
 ├── css/
-│   ├── style.css       дизайн-система
+│   ├── fonts.css       @font-face на локальные шрифты
+│   ├── style.css       дизайн-система и компоненты
 │   └── responsive.css  адаптивность (1080 / 940 / 640 / 420)
-└── js/
-    └── main.js         шапка, меню, активная навигация, появление блоков, печать
+├── js/
+│   ├── main.js         шапка, меню, активная навигация, появление блоков, печать
+│   └── intro.js        экран входа в стиле YoRHa (1 раз за сессию, пропускается)
+├── SPEC.md             техническое задание v1.0
+└── README.md
 ```
 
-Внешних зависимостей нет. Шрифты Jura и Inter подключаются с Google Fonts;
-при отсутствии интернета используется системный шрифт.
+Внешних зависимостей нет: шрифты лежат в `assets/fonts/` и подключаются из
+`css/fonts.css`, интернет для работы сайта не требуется.
 
 ## Локальный запуск
 
@@ -35,31 +44,34 @@ python -m http.server 8080
 
 Затем открыть <http://127.0.0.1:8080/>.
 
-## Публикация на GitHub Pages
+## Обновление опубликованного сайта
 
 ```powershell
 cd portfolio
-git init
-git add .
-git commit -m "Портфолио: первый релиз"
-git branch -M main
-git remote add origin https://github.com/<аккаунт>/portfolio.git
-git push -u origin main
+git add -A
+git commit -m "Правки: <что изменено>"
+git push origin main
 ```
 
-Далее в репозитории: **Settings → Pages → Source: Deploy from a branch →
-Branch: `main`, папка `/ (root)` → Save**. Через 1–2 минуты сайт откроется по адресу
-`https://<аккаунт>.github.io/portfolio/`.
+GitHub Pages пересобирается сам примерно за минуту. Проверить статус сборки:
+
+```powershell
+gh api repos/kaglt/portfolio/pages/builds/latest --jq .status
+```
 
 ## Как добавлять материалы
 
-- **Портрет:** файл `assets/images/portrait.jpg` (вертикальный). Если файла нет,
+- **Портрет:** `assets/images/portrait.jpg` (вертикальный). Если файла нет,
   на главной показывается рамка-заглушка.
-- **Автобиография:** заменить заглушку в `biography.html`.
+- **Контакты и соцсети:** блок «О студенте» в `index.html`.
+- **Автобиография:** текст в `biography.html`.
 - **Резюме в PDF:** кнопка «Скачать PDF» открывает печать; в диалоге выбрать
   «Сохранить как PDF». Стили печати уже настроены.
+- **GIF и видео:** папки `assets/gifs/` и `assets/videos/` пока пустые.
 
 ## Опубликованный сайт
 
-- Адрес: https://kaglt.github.io/portfolio/
-- QR-код: `assets/images/qr-portfolio.png` (ведёт на тот же адрес, показан на главной в разделе «Контакты»)
+- Адрес: <https://kaglt.github.io/portfolio/>
+- Репозиторий: <https://github.com/kaglt/portfolio>
+- QR-код: `assets/images/qr-portfolio.png` (ведёт на тот же адрес, показан на главной
+  в разделе «Контакты»)
