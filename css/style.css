@@ -917,3 +917,216 @@ body.menu-open .mm-links a { transform: none; opacity: 1; }
   .reveal { opacity: 1; transform: none; }
   .scanline { display: none; }
 }
+
+/* =========================================================
+   ЭКРАН ВХОДА (boot-анимация в стиле YoRHa / NieR:Automata)
+   ========================================================= */
+body.intro-active { overflow: hidden; }
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: #17171B;
+  color: var(--ink-inv);
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.intro.is-done { animation: introOut .85s cubic-bezier(.72, 0, .28, 1) forwards; }
+
+@keyframes introOut {
+  0%, 30% { clip-path: inset(0 0 0 0); opacity: 1; }
+  99%     { clip-path: inset(0 0 100% 0); opacity: 1; }
+  100%    { clip-path: inset(0 0 100% 0); opacity: 0; }
+}
+
+/* фоновая сетка и сканирующая линия */
+.intro-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(232, 225, 207, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 225, 207, .05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 78%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 78%);
+}
+
+.intro-scan {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: rgba(232, 225, 207, .5);
+  box-shadow: 0 0 24px 5px rgba(232, 225, 207, .14);
+  animation: introScan 1.9s linear infinite;
+}
+@keyframes introScan {
+  from { top: -2%; }
+  to   { top: 102%; }
+}
+
+.intro-slash {
+  position: absolute;
+  top: -20%; bottom: -20%;
+  width: 64px;
+  background: rgba(232, 225, 207, .045);
+  transform: skewX(-18deg);
+  animation: introSlash 2.6s ease-in-out infinite alternate;
+}
+.intro-slash--a { left: 16%; }
+.intro-slash--b { right: 12%; animation-delay: .55s; width: 110px; }
+@keyframes introSlash {
+  from { opacity: .35; transform: skewX(-18deg) translateX(-24px); }
+  to   { opacity: 1;   transform: skewX(-18deg) translateX(24px); }
+}
+
+/* центральный блок */
+.intro-box {
+  position: relative;
+  z-index: 2;
+  padding: 0 24px;
+  text-align: center;
+  animation: introBox .5s ease both;
+}
+@keyframes introBox {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.intro-tag {
+  font: 500 10px/1 var(--font-display);
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  color: var(--ink-inv-soft);
+}
+
+.intro-logo {
+  position: relative;
+  margin-top: 20px;
+  font: 700 clamp(40px, 9vw, 92px)/1 var(--font-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-inv);
+}
+.intro-logo::before,
+.intro-logo::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.intro-logo::before {
+  color: var(--accent);
+  clip-path: inset(0 0 52% 0);
+  animation: glitchA .9s steps(2, end) 2 .15s both;
+}
+.intro-logo::after {
+  color: #F3EEE0;
+  clip-path: inset(52% 0 0 0);
+  animation: glitchB .9s steps(2, end) 2 .15s both;
+}
+@keyframes glitchA {
+  0%, 100% { transform: none; opacity: 0; }
+  10%      { transform: translate(-4px, -1px); opacity: .9; }
+  25%      { transform: translate(3px, 1px); opacity: .6; }
+  40%      { transform: translate(-2px, 1px); opacity: .9; }
+  60%      { transform: translate(5px, -1px); opacity: .5; }
+  80%      { transform: translate(-3px, 0); opacity: .8; }
+}
+@keyframes glitchB {
+  0%, 100% { transform: none; opacity: 0; }
+  12%      { transform: translate(4px, 1px); opacity: .7; }
+  30%      { transform: translate(-3px, -1px); opacity: .9; }
+  52%      { transform: translate(2px, 1px); opacity: .5; }
+  74%      { transform: translate(-5px, 0); opacity: .8; }
+}
+
+.intro-sub {
+  margin-top: 14px;
+  font: 500 11px/1 var(--font-display);
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--ink-inv-soft);
+}
+
+.intro-log {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  margin-top: 34px;
+  font: 500 10.5px/1.4 var(--font-display);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-inv-soft);
+}
+.intro-log span {
+  opacity: 0;
+  animation: introLine .26s ease forwards;
+  animation-delay: var(--d, 0s);
+}
+.intro-log span:last-child { color: var(--ink-inv); }
+@keyframes introLine {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.intro-bar {
+  position: relative;
+  width: min(280px, 62vw);
+  height: 2px;
+  margin: 28px auto 0;
+  background: rgba(232, 225, 207, .18);
+  overflow: hidden;
+}
+.intro-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-inv);
+  transform-origin: left center;
+  animation: introBar 2.3s cubic-bezier(.45, 0, .25, 1) forwards;
+}
+@keyframes introBar {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 26px;
+  z-index: 2;
+  font: 500 9px/1.4 var(--font-display);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: rgba(232, 225, 207, .42);
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* ---------- Социальные кнопки ---------- */
+.social-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.social-actions .btn { padding: 11px 16px; font-size: 11px; letter-spacing: .14em; }
+
+.contact-row .c-val a {
+  color: var(--ink-inv);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-inv);
+  transition: border-color var(--speed), color var(--speed);
+}
+.contact-row .c-val a:hover { color: #fff; border-color: var(--ink-inv); }
+
+@media (prefers-reduced-motion: reduce) {
+  .intro { display: none !important; }
+}
+
+/* Список фактов на светлом фоне (страница автобиографии) */
+.facts--light .fact { border-bottom-color: var(--line); }
+.facts--light .fact dt { color: var(--muted); }
+.facts--light .fact dd { color: var(--ink); }

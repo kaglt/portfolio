@@ -6,13 +6,36 @@
 <title>Ескин Илья Дмитриевич — портфолио студента</title>
 <meta name="description" content="Учебное портфолио студента ЮУРГТК: резюме и автобиография.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EAE3D1'/%3E%3Crect x='7' y='7' width='18' height='18' fill='none' stroke='%23232327' stroke-width='2'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%23232327'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body data-page="home">
+
+<!-- ================= ЭКРАН ВХОДА (YoRHa boot) ================= -->
+<div class="intro" id="intro" role="presentation" aria-hidden="true">
+  <span class="intro-grid" aria-hidden="true"></span>
+  <span class="intro-scan" aria-hidden="true"></span>
+  <span class="intro-slash intro-slash--a" aria-hidden="true"></span>
+  <span class="intro-slash intro-slash--b" aria-hidden="true"></span>
+
+  <div class="intro-box">
+    <p class="intro-tag">YoRHa OS 1.1a // archive access</p>
+    <p class="intro-logo" data-text="ЕСКИН">ЕСКИН</p>
+    <p class="intro-sub">Илья Дмитриевич &middot; портфолио</p>
+
+    <div class="intro-log">
+      <span style="--d:.25s">[ OK ] подключение к архиву</span>
+      <span style="--d:.65s">[ OK ] проверка профиля</span>
+      <span style="--d:1.05s">[ OK ] геодезия / курс 02</span>
+      <span style="--d:1.45s">[ OK ] доступ разрешён</span>
+    </div>
+
+    <div class="intro-bar"><i></i></div>
+  </div>
+
+  <p class="intro-skip">нажмите или любую клавишу, чтобы пропустить</p>
+</div>
 
 <!-- ================= ШАПКА ================= -->
 <header class="site-header">
@@ -134,34 +157,42 @@
       <div class="about-grid">
         <div class="about-text reveal">
           <p>
-            Студент ЮУРГТК, специальность «Геодезист». Опыта работы и пройденных
-            курсов пока нет. Владею Python, изучаю английский язык.
+            Студент 2 курса ЮУРГТК по специальности «геодезист», квалификация присвоена
+            28.11.2026. Прошёл курсы по видеомонтажу, семь лет занимался самбо — это дало
+            дисциплину и выносливость. Владею английским языком и Python, играю в Rust.
           </p>
         </div>
 
         <dl class="facts reveal">
           <div class="fact"><dt>Учебное заведение</dt><dd>ЮУРГТК</dd></div>
           <div class="fact"><dt>Специальность</dt><dd>Геодезист</dd></div>
-          <div class="fact"><dt>Статус</dt><dd>Студент</dd></div>
-          <div class="fact"><dt>Опыт работы</dt><dd>Нет</dd></div>
+          <div class="fact"><dt>Курс</dt><dd>2</dd></div>
+          <div class="fact"><dt>Квалификация</dt><dd>Геодезист, 28.11.2026</dd></div>
           <div class="fact"><dt>Языки</dt><dd>Русский, английский</dd></div>
-          <div class="fact"><dt>Навыки</dt><dd>Python</dd></div>
+          <div class="fact"><dt>Навыки</dt><dd>Python, видеомонтаж</dd></div>
         </dl>
       </div>
 
       <div class="contacts reveal">
         <p class="sec-label">03 / Контакты</p>
         <div class="contact-row" style="margin-top:26px">
-          <span>GitHub</span>
-          <span class="c-val" data-site-url>Ссылка появится после публикации</span>
-        </div>
-        <div class="contact-row">
           <span>Электронная почта</span>
-          <span class="c-val">Будет добавлена</span>
+          <span class="c-val"><a href="mailto:e468466@gmail.com">e468466@gmail.com</a></span>
         </div>
         <div class="contact-row">
           <span>Телефон</span>
-          <span class="c-val">Будет добавлен</span>
+          <span class="c-val"><a href="tel:+79227443690">+7 922 744-36-90</a></span>
+        </div>
+        <div class="contact-row">
+          <span>GitHub</span>
+          <span class="c-val" data-site-url>kaglt.github.io/portfolio</span>
+        </div>
+
+        <div class="social-actions">
+          <a class="btn btn--inv" href="https://t.me/huinaebanayaiii" target="_blank" rel="noopener">Telegram</a>
+          <a class="btn btn--inv" href="https://discord.gg/hgGyNxjGa" target="_blank" rel="noopener">Discord</a>
+          <a class="btn btn--inv" href="https://tiktok.com/@srakatanchik" target="_blank" rel="noopener">TikTok</a>
+          <a class="btn btn--inv" href="https://kaglt.github.io/portfolio/" target="_blank" rel="noopener">Сайт</a>
         </div>
 
         <div class="qr">
@@ -173,10 +204,6 @@
             <p class="qr-sub">Наведите камеру телефона — откроется эта же страница на GitHub Pages.</p>
           </div>
         </div>
-
-        <p class="notice">
-          Контактные данные предоставляются заказчиком. Раздел заполняется по мере готовности.
-        </p>
       </div>
     </div>
   </section>
@@ -210,6 +237,7 @@
   </div>
 </footer>
 
+<script src="js/intro.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
